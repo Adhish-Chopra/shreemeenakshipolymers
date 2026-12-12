@@ -21,6 +21,8 @@ SHORT = {"tmt-slipper-pads-coupler-pads": "TMT slipper pads", "plastic-moulded-p
          "nylon-gears-sprockets": "Nylon spur gears", "ss-machine-parts": "SS parts", "aluminium-machine-parts": "Aluminium parts",
          "ms-cs-machine-parts": "MS / CS parts", "oil-well-non-metallic-spares": "GSM / NSM tubes", "ptfe-teflon-rods-sheets": "PTFE",
          "pvdf-sheets-pipes-rods": "PVDF", "polypropylene-pp-rods": "PP rods & sheets"}
+import hashlib
+VER = hashlib.md5(open(os.path.join(OUT, "assets", "site.css"), "rb").read() + open(os.path.join(OUT, "assets", "site.js"), "rb").read()).hexdigest()[:8]
 PAGES = []  # (path, priority)
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -119,7 +121,7 @@ def head(title, desc, path, p, ld=(), og_img=None, kw=None):
 <link rel="manifest" href="{p}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v={VER}">
 {lds}
 </head>
 <body>
@@ -184,7 +186,7 @@ def footer(p):
 <div class="ftr-bottom"><span>© <span data-year>2026</span> {C['name']}. All rights reserved.</span><span><a href="{p}about/">About</a> · <a href="{p}products/">Products</a> · <a href="{p}industries/">Industries</a> · <a href="{p}gallery/">Gallery</a> · <a href="{p}contact/">Contact</a> · <a href="{p}sitemap.xml">Sitemap</a></span></div>
 </div></footer>
 <a class="wa" href="https://wa.me/{C['whatsapp']}?text={'Hello%20Shree%20Meenakshi%20Polymers%2C%20I%20would%20like%20a%20quote.'}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_SVG}</a>
-<script src="{p}assets/site.js" defer></script>
+<script src="{p}assets/site.js?v={VER}" defer></script>
 </body></html>
 """
 
@@ -330,7 +332,7 @@ def home():
 </section>
 
 <section class="sec"><div class="wrap split">
-<div><span class="eyebrow">FAQ</span><h2 class="h2" style="margin-top:18px">Questions buyers <span class="s">ask.</span></h2><p class="lead" style="margin-top:20px">Can't find your answer? Call {C['phones'][0]} or send us your drawing.</p><a class="btn btn-ink" style="margin-top:28px" href="contact/">Ask an engineer {ARROW}</a></div>
+<div><span class="eyebrow">FAQ</span><h2 class="h2" style="margin-top:18px">Questions buyers <span class="s">ask.</span></h2><p class="lead" style="margin-top:20px">Can't find your answer? Call <span class="nw">{C['phones'][0]}</span> or send us your drawing.</p><a class="btn btn-ink" style="margin-top:28px" href="contact/">Ask an engineer {ARROW}</a></div>
 {faq_html(FAQ)}
 </div></section>
 {cta_band(p)}
@@ -395,7 +397,7 @@ def product_pages():
 <div class="pd-block"><h2>Available forms</h2><div class="chips">{''.join(f'<span>{e(f)}</span>' for f in x['forms'])}</div></div>
 <div class="pd-block"><h2>Key benefits</h2><ul class="checks">{''.join(f'<li>{e(b)}</li>' for b in x['benefits'])}</ul></div>
 <div class="pd-block"><h2>Typical applications</h2><ul class="checks">{''.join(f'<li>{e(a)}</li>' for a in x['apps'])}</ul></div>
-<div class="quote-box"><div><b style="font-size:19px">Need a custom size or grade?</b><p>Call {C['phones'][0]} · {C['hours']}</p></div><a class="btn btn-paper" href="tel:{C['phones'][0].replace('-', '')}">Call now {ARROW}</a></div>
+<div class="quote-box"><div><b style="font-size:19px">Need a custom size or grade?</b><p>Call <span class="nw">{C['phones'][0]}</span> · <span class="nw">{C['hours']}</span></p></div><a class="btn btn-paper" href="tel:{C['phones'][0].replace('-', '')}">Call now {ARROW}</a></div>
 </div>
 </article></div>
 <section class="sec-sm" style="background:var(--paper-2)"><div class="wrap">
