@@ -47,7 +47,7 @@ def org_ld():
         "name": C["name"],
         "alternateName": ["SMP", "Castlon", "Shree Meenakshi Polymer"],
         "url": BASE + "/",
-        "logo": BASE + "/assets/icon-512.png",
+        "logo": BASE + "/assets/logo.png",
         "image": BASE + "/assets/og.jpg",
         "description": "Manufacturer of Castlon cast nylon rods, sheets, tubes and engineering plastic components, Delrin, PTFE, HDPE, PP and precision metal parts. RDSO approved. Ghaziabad, Uttar Pradesh, India.",
         "telephone": C["phones"][0],
@@ -114,8 +114,8 @@ def head(title, desc, path, p, ld=(), og_img=None, kw=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og}">
-<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{p}assets/icon-512.png">
+<link rel="icon" href="{p}assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <link rel="manifest" href="{p}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -128,8 +128,9 @@ def head(title, desc, path, p, ld=(), og_img=None, kw=None):
 
 
 def brand(p):
-    return (f'<a class="brand" href="{p}" aria-label="{C["name"]} home"><span class="brand-mark">SMP</span>'
-            f'<span class="brand-name">Shree Meenakshi Polymers<small>Castlon · Engineering Plastics</small></span></a>')
+    return (f'<a class="brand" href="{p}" aria-label="{C["name"]} home"><span class="brand-logo">'
+            f'<img src="{p}assets/logo.png" alt="SMP — Castlon Engg. Plastic logo" width="250" height="83"></span>'
+            f'<span class="brand-name">Shree Meenakshi<br>Polymers</span></a>')
 
 
 def header(p, active):
@@ -581,19 +582,6 @@ def extras():
         "name": C["name"], "short_name": "SMP", "start_url": "./", "display": "standalone",
         "background_color": "#F4F2ED", "theme_color": "#0B0E14",
         "icons": [{"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}))
-    open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8").write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B0E14"/>'
-        '<rect y="56" width="64" height="8" fill="#C8261E"/><text x="32" y="40" font-family="Arial,Helvetica,sans-serif" '
-        'font-weight="700" font-size="21" fill="#F4F2ED" text-anchor="middle">SMP</text></svg>')
-    from PIL import Image, ImageDraw, ImageFont
-    im = Image.new("RGB", (512, 512), (11, 14, 20)); d = ImageDraw.Draw(im)
-    d.rectangle((0, 448, 512, 512), fill=(200, 38, 30))
-    try:
-        f = ImageFont.truetype("arialbd.ttf", 170)
-    except OSError:
-        f = ImageFont.load_default()
-    d.text((256, 236), "SMP", font=f, fill=(244, 242, 237), anchor="mm")
-    im.save(os.path.join(OUT, "assets", "icon-512.png"))
 
 
 if __name__ == "__main__":

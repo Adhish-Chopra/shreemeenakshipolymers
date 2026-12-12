@@ -102,12 +102,41 @@ def main():
         f2 = ImageFont.truetype("arial.ttf", 26)
     except OSError:
         f1 = f2 = ImageFont.load_default()
-    d.rectangle((60, 90, 110, 96), fill=(215, 38, 30))
-    d.text((60, 120), "Shree Meenakshi\nPolymers", font=f1, fill=(245, 243, 238), spacing=8)
-    d.text((60, 300), "Castlon cast nylon &\nengineering plastics,\nmade in Ghaziabad, India.", font=f2, fill=(180, 186, 196), spacing=10)
-    d.text((60, 540), "RDSO approved  ·  Rods · Sheets · Tubes · Components", font=f2, fill=(130, 138, 150))
+    lg = Image.open(os.path.join(RAW, "logo.webp")).convert("RGBA")
+    lg = lg.crop(lg.getbbox())
+    plate = Image.new("RGBA", (lg.size[0] + 40, lg.size[1] + 28), (255, 255, 255, 255))
+    plate.alpha_composite(lg, (20, 14))
+    og.paste(plate.convert("RGB"), (60, 40))
+    d.text((60, 175), "Shree Meenakshi\nPolymers", font=f1, fill=(245, 243, 238), spacing=8)
+    d.text((60, 335), "Castlon cast nylon &\nengineering plastics,\nmade in Ghaziabad, India.", font=f2, fill=(180, 186, 196), spacing=10)
+    d.text((60, 505), "RDSO approved\nRods · Sheets · Tubes · Parts", font=f2, fill=(130, 138, 150))
     og.save(os.path.join(ROOT, "docs", "assets", "og.jpg"), quality=85)
+
+
+def logo_assets():
+    """Original SMP logo: trimmed full logo, plus gear mark for favicons and app icons."""
+    a = os.path.join(ROOT, "docs", "assets")
+    lg = Image.open(os.path.join(RAW, "logo.webp")).convert("RGBA")
+    lg = lg.crop(lg.getbbox())
+    lg.save(os.path.join(a, "logo.png"), optimize=True)
+    w, h = lg.size
+    # the gear occupies the left square of the logo; find where the "S" starts via empty columns
+    alpha = lg.split()[3]
+    col = [alpha.crop((x, 0, x + 1, h)).getextrema()[1] for x in range(w)]
+    gx = next((x for x in range(int(h * 0.8), w) if col[x] < 20), h)
+    gear = lg.crop((0, 0, gx, h))
+    gear = gear.crop(gear.getbbox())
+    gw, gh = gear.size
+    s = max(gw, gh)
+    for size, name, bg in [(64, "favicon.png", None), (180, "apple-touch-icon.png", (255, 255, 255, 255)), (512, "icon-512.png", (255, 255, 255, 255))]:
+        pad = int(size * (0.04 if bg is None else 0.14))
+        canvas = Image.new("RGBA", (size, size), bg or (0, 0, 0, 0))
+        g = gear.resize((int(gw * (size - 2 * pad) / s), int(gh * (size - 2 * pad) / s)), Image.LANCZOS)
+        canvas.alpha_composite(g, ((size - g.size[0]) // 2, (size - g.size[1]) // 2))
+        canvas.save(os.path.join(a, name), optimize=True)
+    print("logo", lg.size, "gear", gear.size)
 
 
 if __name__ == "__main__":
     main()
+    logo_assets()

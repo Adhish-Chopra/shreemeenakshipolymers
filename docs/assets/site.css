@@ -67,7 +67,11 @@ em.s,.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacin
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand-mark{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.02em;position:relative;overflow:hidden}
 .brand-mark::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--red)}
-.brand-name{font-weight:700;font-size:16px;letter-spacing:-.02em;line-height:1.1}
+.brand-logo{display:block;flex-shrink:0;line-height:0}
+.brand-logo img{height:44px;width:auto}
+.ftr .brand-logo,.drawer .brand-logo{background:#fff;padding:8px 12px;border-radius:10px}
+.ftr .brand-logo img,.drawer .brand-logo img{height:38px}
+.brand-name{padding-left:14px;border-left:1px solid var(--line);font-weight:700;font-size:16px;letter-spacing:-.02em;line-height:1.1}
 .brand-name small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .nav{display:flex;align-items:center;gap:4px}
 .nav>a,.nav>.has-mega>button{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500;color:#2A303C;transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:6px}
@@ -324,7 +328,7 @@ em.s,.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacin
 .ftr h4{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin-bottom:18px}
 .ftr ul{list-style:none;display:grid;gap:10px}
 .ftr a:hover{color:var(--paper)}
-.ftr .brand-name{color:var(--paper)}
+.ftr .brand-name,.drawer .brand-name{color:var(--paper);border-left-color:var(--line-inv)}
 .ftr .brand-name small{color:var(--muted-inv)}
 .ftr-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:13px;flex-wrap:wrap}
 
@@ -387,5 +391,6 @@ em.s,.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacin
   .faq summary{font-size:17px}
   .faq details p{padding-right:0}
   .hdr .hdr-cta .btn-ink{display:none}
-  .brand-name small{display:none}
+  .brand-name{display:none}
+  .brand-logo img{height:38px}
 }
