@@ -13,10 +13,7 @@ python build.py
 git add -A && git commit -m "Update site" && git push
 ```
 
-## Moving to the real domain
-Set the base URL, rebuild, add a CNAME and point DNS at GitHub Pages:
-```
-SITE_BASE=https://shreemeenakshipolymer.com python build.py
-echo shreemeenakshipolymer.com > docs/CNAME
-```
-Old WordPress URLs (e.g. `/cast-nylon-rod-sheet-tube/`, `/contact-us/`) already redirect to the new pages.
+## Domain
+The site is built for https://shreemeenakshipolymers.com (`BASE` in `build.py`, which also writes `docs/CNAME`).
+DNS at GoDaddy: four A records on `@` to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and `www` CNAME to `adhish-chopra.github.io`.
+Old WordPress URLs (e.g. `/cast-nylon-rod-sheet-tube/`, `/contact-us/`) redirect to the new pages.

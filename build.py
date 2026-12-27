@@ -5,7 +5,7 @@ from data import COMPANY as C, CATEGORIES, PRODUCTS, INDUSTRIES, GALLERY, FAQ
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
 # Public address of the site. Change to "https://shreemeenakshipolymer.com" once the domain points here.
-BASE = os.environ.get("SITE_BASE", "https://adhish-chopra.github.io/shreemeenakshipolymers").rstrip("/")
+BASE = os.environ.get("SITE_BASE", "https://shreemeenakshipolymers.com").rstrip("/")
 TODAY = "2026-12-13"
 STUDIO = {"rods", "sheets", "absrings", "tmt", "pulley", "hydra", "wirerope", "uhmwpe", "gear", "conveyor", "sleeve",
           "wearpad", "mos2comp", "oilon", "bartan", "pa6tube", "delrin", "pprods", "hdpe"}
@@ -580,6 +580,8 @@ def extras():
     urls = "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in PAGES)
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    if "github.io" not in BASE:
+        open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8").write(BASE.split("//")[1] + "\n")
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8").write(json.dumps({

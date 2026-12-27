@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adhish-chopra.github.io/shreemeenakshipolymers/sitemap.xml
+Sitemap: https://shreemeenakshipolymers.com/sitemap.xml
