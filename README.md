@@ -1,11 +1,11 @@
-# Shree Meenakshi Polymers — website
+# Shree Meenakshi Polymers: website
 
 Static, SEO-optimised site for Shree Meenakshi Polymers (Castlon cast nylon), Ghaziabad.
 
-- `data.py` — all company, product, industry, gallery and FAQ content (edit this to change text)
-- `images.py` — turns source photos in `assets/raw/` into optimised WebP files in `docs/assets/img/`
-- `build.py` — generates every page, sitemap, robots.txt and structured data into `docs/`
-- `docs/` — the published site (GitHub Pages serves this folder)
+- `data.py`: all company, product, industry, gallery and FAQ content (edit this to change text)
+- `images.py`: turns source photos in `assets/raw/` into optimised WebP files in `docs/assets/img/`
+- `build.py`: generates every page, sitemap, robots.txt and structured data into `docs/`
+- `docs/`: the published site (GitHub Pages serves this folder)
 
 ## Update the site
 ```

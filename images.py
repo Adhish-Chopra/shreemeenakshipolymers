@@ -1,6 +1,7 @@
 """Turn the raw images from the old site into optimised, consistently framed WebP files."""
 import os
 from PIL import Image, ImageOps, ImageDraw, ImageFont
+import hero_image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(ROOT, "assets", "raw")
@@ -79,7 +80,7 @@ def frame_photo(im):
 def main():
     os.makedirs(OUT, exist_ok=True)
     for key, (fn, mode, crop) in MAP.items():
-        im = Image.open(os.path.join(RAW, fn)).convert("RGB")
+        im = Image.fromarray(hero_image.recolour(fn)) if fn in hero_image.RECOLOUR else Image.open(os.path.join(RAW, fn)).convert("RGB")
         im = frame_studio(im, crop) if mode == "studio" else frame_photo(im)
         big = im.copy()
         big.thumbnail((1400, 1050), Image.LANCZOS)
@@ -89,11 +90,12 @@ def main():
         sm.save(os.path.join(OUT, f"{key}-sm.webp"), "WEBP", quality=78, method=6)
         print(key, big.size)
 
+    hero_image.main()
     # Social share image 1200x630
     og = Image.new("RGB", (1200, 630), (12, 15, 22))
-    prod = Image.open(os.path.join(OUT, "rods.webp")).convert("RGB")
-    prod.thumbnail((620, 470))
-    panel = Image.new("RGB", (640, 630), (243, 241, 236))
+    prod = Image.open(os.path.join(OUT, "hero.webp")).convert("RGB")
+    prod.thumbnail((620, 560))
+    panel = Image.new("RGB", (640, 630), (255, 255, 255))
     panel.paste(prod, ((640 - prod.size[0]) // 2, (630 - prod.size[1]) // 2))
     og.paste(panel, (560, 0))
     d = ImageDraw.Draw(og)

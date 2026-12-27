@@ -23,6 +23,8 @@ SHORT = {"tmt-slipper-pads-coupler-pads": "TMT slipper pads", "plastic-moulded-p
          "pvdf-sheets-pipes-rods": "PVDF", "polypropylene-pp-rods": "PP rods & sheets"}
 import hashlib
 VER = hashlib.md5(open(os.path.join(OUT, "assets", "site.css"), "rb").read() + open(os.path.join(OUT, "assets", "site.js"), "rb").read()).hexdigest()[:8]
+HERO_VER = hashlib.md5(open(os.path.join(OUT, "assets", "img", "hero.webp"), "rb").read()).hexdigest()[:8]
+IMG_VER = hashlib.md5(b"".join(open(os.path.join(OUT, "assets", f), "rb").read() for f in ("img/rods.webp", "img/sheets.webp", "img/pa6tube.webp", "og.jpg"))).hexdigest()[:8]
 PAGES = []  # (path, priority)
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -50,7 +52,7 @@ def org_ld():
         "alternateName": ["SMP", "Castlon", "Shree Meenakshi Polymer"],
         "url": BASE + "/",
         "logo": BASE + "/assets/logo.png",
-        "image": BASE + "/assets/og.jpg",
+        "image": BASE + "/assets/og.jpg?v=" + IMG_VER,
         "description": "Manufacturer of Castlon cast nylon rods, sheets, tubes and engineering plastic components, Delrin, PTFE, HDPE, PP and precision metal parts. RDSO approved. Ghaziabad, Uttar Pradesh, India.",
         "telephone": C["phones"][0],
         "email": C["email"],
@@ -86,7 +88,7 @@ def img_tag(key, alt, p, size="sm", eager=False, cls=""):
         return None
     kind = "studio" if key in STUDIO else ("small" if key in SMALL else "")
     c = " ".join(x for x in [kind, cls] if x)
-    src = f"{p}assets/img/{key}{'-sm' if size == 'sm' else ''}.webp"
+    src = f"{p}assets/img/{key}{'-sm' if size == 'sm' else ''}.webp?v={IMG_VER}"
     return (f'<img src="{src}" alt="{e(alt)}" class="{c}" width="640" height="480" '
             f'{"fetchpriority=high" if eager else "loading=lazy"} decoding="async">')
 
@@ -97,7 +99,7 @@ def placeholder(p):
 
 def head(title, desc, path, p, ld=(), og_img=None, kw=None):
     url = BASE + "/" + path
-    og = og_img or BASE + "/assets/og.jpg"
+    og = og_img or BASE + "/assets/og.jpg?v=" + IMG_VER
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -131,7 +133,7 @@ def head(title, desc, path, p, ld=(), og_img=None, kw=None):
 
 def brand(p):
     return (f'<a class="brand" href="{p}" aria-label="{C["name"]} home"><span class="brand-logo">'
-            f'<img src="{p}assets/logo.png" alt="SMP — Castlon Engg. Plastic logo" width="250" height="83"></span>'
+            f'<img src="{p}assets/logo.png" alt="SMP Castlon Engg. Plastic logo" width="250" height="83"></span>'
             f'<span class="brand-name">Shree Meenakshi<br>Polymers</span></a>')
 
 
@@ -259,11 +261,11 @@ def home():
 <div>
 <span class="eyebrow rv">Castlon cast nylon · Made in Ghaziabad, India</span>
 <h1 class="display rv">Engineering plastics, cast for India's <span class="s">toughest</span> industries.</h1>
-<p class="lead rv">Shree Meenakshi Polymers manufactures Castlon cast nylon rods, sheets, tubes and plates, Delrin, PTFE, HDPE and PP — and machines them into gears, pulleys, pads and bushes that outlast metal. RDSO approved.</p>
+<p class="lead rv">Shree Meenakshi Polymers manufactures Castlon cast nylon rods, sheets, tubes and plates, Delrin, PTFE, HDPE and PP, and machines them into gears, pulleys, pads and bushes that outlast metal. RDSO approved.</p>
 <div class="ctas rv"><a class="btn btn-ink" href="contact/">Request a quote {ARROW}</a><a class="btn btn-line" href="products/">Explore {len(PRODUCTS)} product lines</a></div>
 </div>
-<div class="hero-visual rv" aria-label="Castlon cast nylon rods in four grades">
-{img_tag('rods', 'Castlon cast nylon rods — PA6 Natural, Oilon Green, MoS2 Black and MC901 Blue', p, size='big', eager=True)}
+<div class="hero-visual rv" aria-label="Castlon cast nylon rods, tubes and sheets">
+<img src="assets/img/hero.webp?v={HERO_VER}" width="1400" height="1290" alt="Castlon cast nylon rods, tubes and sheets in PA6 Natural, Oilon Green, MoS2 Black and MC901 Blue" fetchpriority="high">
 <span class="spec s1"><i style="background:var(--natural)"></i>PA6 NATURAL</span>
 <span class="spec s2"><i style="background:var(--oilon)"></i>OILON GREEN</span>
 <span class="spec s3"><i style="background:var(--mos2)"></i>MoS2 BLACK</span>
@@ -281,7 +283,7 @@ def home():
 
 <section class="sec inv"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">By the numbers</span><h2 class="h2">Performance you can <span class="s">measure.</span></h2></div>
-<p class="lead">Over {C['years']} years of design and engineering for industrial applications — and materials that replace metal with lighter, longer-lasting parts.</p></div>
+<p class="lead">Over {C['years']} years of design and engineering for industrial applications, and materials that replace metal with lighter, longer-lasting parts.</p></div>
 <div class="stats">
 <div class="stat rv"><div class="num"><span data-count="14">14</span><sup>+</sup></div><p>Years manufacturing engineering-plastic products</p></div>
 <div class="stat rv"><div class="num"><span data-count="300">300</span><sup>mm</sup></div><p>Maximum cast rod and plate widths, lengths to order</p></div>
@@ -310,14 +312,14 @@ def home():
 
 <section class="sec inv"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Industries we serve</span><h2 class="h2">Where our parts <span class="s">work.</span></h2></div>
-<p class="lead">Energy saving, abrasion resistant, high impact strength, low friction, water repellent and lighter than metal — that is why heavy industry specifies Castlon.</p></div>
+<p class="lead">Energy saving, abrasion resistant, high impact strength, low friction, water repellent and lighter than metal. That is why heavy industry specifies Castlon.</p></div>
 <div class="inds">{inds_html}</div>
 </div></section>
 
 <section class="sec inv cap"><div class="cap-bg" style="background-image:url(assets/img/workshop.webp)"></div><div class="wrap">
 <span class="eyebrow">Capabilities</span>
 <h2 class="h2" style="margin-top:18px;max-width:16ch">From raw polymer to <span class="s">finished part.</span></h2>
-<p class="lead" style="margin-top:20px">A complete in-house chain: casting, moulding, fabrication and a CNC / VMC tool room for metal parts — so you get one accountable supplier.</p>
+<p class="lead" style="margin-top:20px">A complete in-house chain: casting, moulding, fabrication and a CNC / VMC tool room for metal parts, so you get one accountable supplier.</p>
 <div class="cap-grid">{caps_html}</div>
 </div></section>
 
@@ -337,8 +339,8 @@ def home():
 </div></section>
 {cta_band(p)}
 """
-    title = "Cast Nylon Rod, Sheet & Tube Manufacturer in India | Castlon – Shree Meenakshi Polymers"
-    desc = "Shree Meenakshi Polymers, Ghaziabad — RDSO-approved manufacturer of Castlon cast nylon rods, sheets, tubes, Oilon & MoS2 nylon, Delrin, PTFE, UHMWPE, nylon gears, pulleys, TMT slipper pads and CNC metal parts."
+    title = "Cast Nylon Rod, Sheet & Tube Manufacturer in India | Castlon | Shree Meenakshi Polymers"
+    desc = "Shree Meenakshi Polymers, Ghaziabad. RDSO-approved manufacturer of Castlon cast nylon rods, sheets, tubes, Oilon & MoS2 nylon, Delrin, PTFE, UHMWPE, nylon gears, pulleys, TMT slipper pads and CNC metal parts."
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": C["name"], "publisher": {"@id": ORG_ID}, "inLanguage": "en-IN"}
     write("", head(title, desc, "", p, [org_ld(), website, faq_ld(FAQ)],
                    kw="cast nylon rod manufacturer, cast nylon sheet, nylon slipper pad, oilon nylon, MOS2 nylon, Delrin rod, UHMWPE wear strip, engineering plastics Ghaziabad")
@@ -352,7 +354,7 @@ def products_index():
         f'<button data-f="{c[0]}" aria-pressed="false">{e(c[1])} ({sum(1 for x in PRODUCTS if x["cat"] == c[0])})</button>' for c in CATEGORIES)
     grid = "".join(pcard(x, p) for x in PRODUCTS)
     cat_sections = "".join(f'<div id="{c[0]}" style="scroll-margin-top:120px"></div>' for c in CATEGORIES)
-    item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Products — Shree Meenakshi Polymers",
+    item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Products | Shree Meenakshi Polymers",
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/products/{x['slug']}/", "name": x["name"]} for i, x in enumerate(PRODUCTS)]}
     body = f"""<section class="phero"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span aria-hidden="true">/</span><span>Products</span></nav>
@@ -365,7 +367,7 @@ def products_index():
 <div class="pgrid" data-filterable>{grid}</div>
 </div></section>
 {cta_band(p, "Can't find your part?<br><span class='s'>We make it to drawing.</span>")}"""
-    title = "Products – Cast Nylon, Delrin, PTFE, UHMWPE, Nylon Gears & Pulleys | Shree Meenakshi Polymers"
+    title = "Products: Cast Nylon, Delrin, PTFE, UHMWPE, Nylon Gears & Pulleys | Shree Meenakshi Polymers"
     desc = f"Browse {len(PRODUCTS)} product lines: Castlon cast nylon rods, sheets & tubes, Oilon, MoS2, HS Blue, nylon gears, crane pulleys, TMT slipper pads, Delrin, PTFE, HDPE, PP, PVDF and CNC metal parts."
     write("products/", head(title, desc, "products/", p, [crumbs_ld([("Home", ""), ("Products", "products/")]), item_list])
           + header(p, "products/") + body + footer(p), 0.9)
@@ -376,7 +378,7 @@ def product_pages():
     p = "../../"
     for x in PRODUCTS:
         cname = CAT[x["cat"]][1]
-        im = img_tag(x["img"], f'{x["name"]} — {C["name"]}', p, size="big", eager=True)
+        im = img_tag(x["img"], f'{x["name"]} by {C["name"]}', p, size="big", eager=True)
         media = im or '<div class="ph" style="width:100%;height:100%"><div><b style="font-size:56px">RDSO</b><span>Approved · Lucknow</span><p style="color:var(--muted-inv);margin-top:14px;font-size:15px">Supplied to DLW, DMW &amp; Indian Railways</p></div></div>'
         related = [y for y in PRODUCTS if y["cat"] == x["cat"] and y["slug"] != x["slug"]][:4]
         if len(related) < 4:
@@ -408,7 +410,7 @@ def product_pages():
         if len(title) > 70:
             title = f"{x['name']} | Shree Meenakshi Polymers"
         desc = f"{x['short']} {x['desc'][0]}"[:158].rsplit(" ", 1)[0] + "…"
-        img_url = f"{BASE}/assets/img/{x['img']}.webp" if x["img"] else BASE + "/assets/og.jpg"
+        img_url = f"{BASE}/assets/img/{x['img']}.webp?v={IMG_VER}" if x["img"] else BASE + "/assets/og.jpg?v=" + IMG_VER
         prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": x["name"], "description": " ".join(x["desc"]),
                    "image": img_url, "category": cname, "brand": {"@type": "Brand", "name": "Castlon"},
                    "manufacturer": {"@id": ORG_ID, "@type": "Organization", "name": C["name"]},
@@ -427,13 +429,13 @@ def about():
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
 <span class="eyebrow">About Shree Meenakshi Polymers</span>
 <h1>{C['years']} years engineering plastics that <span class="s">replace metal.</span></h1>
-<p class="lead">A leading manufacturer of engineering-plastic products, with proven competency in design and engineering for industrial applications and machinery parts — and reputed customer credentials in domestic and export markets.</p>
+<p class="lead">A leading manufacturer of engineering-plastic products, with proven competency in design and engineering for industrial applications and machinery parts, and reputed customer credentials in domestic and export markets.</p>
 </div></section>
 <section class="sec"><div class="wrap split">
 <div class="prose rv">
-<p>Shree Meenakshi Polymers is a leading manufacturer of <b>Castlon</b> brand cast nylon sheets, rods, tubes and plates, custom cast PA6, and Delrin (POM), PP and HDPE rods and plates up to 300 mm widths, with lengths as per customer requirement. We also produce phenolic plates and rods, PU rods and plates, Teflon rods and plates, and every type of tailor-made component, machinery and industrial part — moulded and fabricated in many grades of engineering plastics.</p>
+<p>Shree Meenakshi Polymers is a leading manufacturer of <b>Castlon</b> brand cast nylon sheets, rods, tubes and plates, custom cast PA6, and Delrin (POM), PP and HDPE rods and plates up to 300 mm widths, with lengths as per customer requirement. We also produce phenolic plates and rods, PU rods and plates, Teflon rods and plates, and every type of tailor-made component, machinery and industrial part, moulded and fabricated in many grades of engineering plastics.</p>
 <p>Beyond plastics, SMP runs a state-of-the-art tool room where metal parts in SS, MS, aluminium and brass are manufactured for automobiles and packaging machines to customer drawings and specifications.</p>
-<p>Our products are widely recognised for energy saving, excellent abrasion resistance, high impact strength, low coefficient of friction, water repellence, excellent dielectric strength, a smooth hard surface — and being lighter than the metals they replace.</p>
+<p>Our products are widely recognised for energy saving, excellent abrasion resistance, high impact strength, low coefficient of friction, water repellence, excellent dielectric strength, a smooth hard surface, and for being lighter than the metals they replace.</p>
 <p>Shree Meenakshi Polymers is approved by <b>RDSO, Lucknow</b> and has supplied DLW, DMW and Indian Railways.</p>
 </div>
 <div class="rv"><div class="pd-img" style="aspect-ratio:4/3">{img_tag('mos2comp', 'Castlon machine components', p, size='big')}</div>
@@ -456,7 +458,7 @@ def about():
 <div class="rv"><span class="eyebrow">Our USP</span><ul class="usp" style="margin-top:22px">{''.join(f'<li><span>{i + 1:02d}</span>{u}</li>' for i, u in enumerate(usps))}</ul></div>
 </div></section>
 {cta_band(p)}"""
-    title = "About Us – Castlon Cast Nylon Manufacturer, Ghaziabad | Shree Meenakshi Polymers"
+    title = "About Us | Castlon Cast Nylon Manufacturer, Ghaziabad | Shree Meenakshi Polymers"
     desc = f"Shree Meenakshi Polymers: {C['years']} years manufacturing Castlon cast nylon and engineering-plastic components, with an in-house CNC/VMC tool room. RDSO approved, supplying India and export markets."
     write("about/", head(title, desc, "about/", p, [org_ld(), crumbs_ld([("Home", ""), ("About", "about/")])]) + header(p, "about/") + body + footer(p), 0.8)
 
@@ -474,11 +476,11 @@ def industries():
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span aria-hidden="true">/</span><span>Industries</span></nav>
 <span class="eyebrow">Industries we serve</span>
 <h1>Parts for the industries that <span class="s">build India.</span></h1>
-<p class="lead">Steel and TMT rolling mills, railways, cranes, mining, packaging, water treatment, textile, automobile, oil &amp; gas and chemical process — Castlon parts are engineered for each duty.</p>
+<p class="lead">Steel and TMT rolling mills, railways, cranes, mining, packaging, water treatment, textile, automobile, oil &amp; gas and chemical process: Castlon parts are engineered for each duty.</p>
 </div></section>
 {blocks}
 {cta_band(p)}"""
-    title = "Industries – Steel, Railways, Cranes, Mining, Packaging & Water Treatment | Shree Meenakshi Polymers"
+    title = "Industries: Steel, Railways, Cranes, Mining, Packaging & Water Treatment | Shree Meenakshi Polymers"
     desc = "Engineering-plastic and metal parts for TMT rolling mills, Indian Railways (RDSO approved), cranes, mining, bottling & packaging, water treatment, textile, automobile and chemical industries."
     write("industries/", head(title, desc, "industries/", p, [crumbs_ld([("Home", ""), ("Industries", "industries/")])]) + header(p, "industries/") + body + footer(p), 0.8)
 
@@ -486,7 +488,7 @@ def industries():
 # ---------------- GALLERY ----------------
 def gallery():
     p = "../"
-    figs = "".join(f'<figure class="rv"><img src="{p}assets/img/{k}-sm.webp" data-full="{p}assets/img/{k}.webp" alt="{e(c)}" loading="lazy" width="640" height="480"><figcaption>{e(c)}</figcaption></figure>' for k, c in GALLERY)
+    figs = "".join(f'<figure class="rv"><img src="{p}assets/img/{k}-sm.webp?v={IMG_VER}" data-full="{p}assets/img/{k}.webp?v={IMG_VER}" alt="{e(c)}" loading="lazy" width="640" height="480"><figcaption>{e(c)}</figcaption></figure>' for k, c in GALLERY)
     body = f"""<section class="phero"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}">Home</a><span aria-hidden="true">/</span><span>Gallery</span></nav>
 <span class="eyebrow">Gallery</span>
@@ -496,7 +498,7 @@ def gallery():
 <section class="sec-sm"><div class="wrap"><div class="gal">{figs}</div></div></section>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><button aria-label="Close">×</button><div><img alt=""><p></p></div></div>
 {cta_band(p)}"""
-    title = "Gallery – Castlon Cast Nylon Products | Shree Meenakshi Polymers"
+    title = "Gallery | Castlon Cast Nylon Products | Shree Meenakshi Polymers"
     desc = "Photos of Castlon cast nylon rods, sheets, pulleys, gears, TMT slipper pads, ABS rings, Oilon pipes, UHMWPE pulleys, tube settler and MBBR media by Shree Meenakshi Polymers."
     write("gallery/", head(title, desc, "gallery/", p, [crumbs_ld([("Home", ""), ("Gallery", "gallery/")])]) + header(p, "gallery/") + body + footer(p), 0.6)
 
@@ -522,7 +524,7 @@ def contact():
 <div class="ci"><span class="ico">{ICON['clock']}</span><div><span>Working hours</span><b>{C['hours']}</b></div></div>
 </div>
 <form class="form" id="enquiry" data-wa="{C['whatsapp']}" data-mail="{C['email']}" onsubmit="return false" novalidate>
-<h2>Request a quote</h2><p>Fill in what you know — we'll take it from there. Your enquiry opens in WhatsApp or your email app, ready to send.</p>
+<h2>Request a quote</h2><p>Fill in what you know and we'll take it from there. Your enquiry opens in WhatsApp or your email app, ready to send.</p>
 <div class="fgrid">
 <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
@@ -540,7 +542,7 @@ def contact():
 </div>
 <div class="map"><iframe title="Map to Shree Meenakshi Polymers, Ghaziabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={C['lat']},{C['lng']}&z=15&output=embed"></iframe></div>
 </div></section>"""
-    title = "Contact – Request a Quote | Shree Meenakshi Polymers, Ghaziabad"
+    title = "Contact | Request a Quote | Shree Meenakshi Polymers, Ghaziabad"
     desc = f"Contact Shree Meenakshi Polymers, UPSIDC Loni Road, Mohan Nagar, Ghaziabad. Call {C['phones'][0]} / {C['phones'][1]} or email {C['email']} for cast nylon and engineering-plastic quotes."
     write("contact/", head(title, desc, "contact/", p, [org_ld(), crumbs_ld([("Home", ""), ("Contact", "contact/")])]) + header(p, "contact/") + body + footer(p), 0.9)
 

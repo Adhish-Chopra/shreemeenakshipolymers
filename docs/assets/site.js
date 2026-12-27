@@ -74,7 +74,7 @@
       if (!f.name.value.trim() || !f.phone.value.trim()) { $('.err', form).style.display = 'block'; return null; }
       $('.err', form).style.display = 'none';
       const lines = [
-        'Enquiry from website — Shree Meenakshi Polymers', '',
+        'Enquiry from website | Shree Meenakshi Polymers', '',
         'Name: ' + f.name.value.trim(),
         f.company.value.trim() && 'Company: ' + f.company.value.trim(),
         'Phone: ' + f.phone.value.trim(),
